@@ -1,5 +1,5 @@
 name = "FigureEightAnchors"
-defaultTargets = ["FigureEightAnchors", "DiracTimeD25"]
+defaultTargets = ["FigureEightAnchors", "DiracTimeD25", "CMaOBridge"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,6 @@ name = "FigureEightAnchors"
 
 [[lean_lib]]
 name = "DiracTimeD25"
+
+[[lean_lib]]
+name = "CMaOBridge"

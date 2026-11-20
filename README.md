@@ -1,3 +1,32 @@
+# Count Me as One v1 + D25/D27 — combined Lean project (local, D29 step 1)
+
+**Jeromie Beasley**
+
+One Lake project, one harness (`python3 scripts/verify.py`), three libraries:
+
+| Library | Content | Theorems |
+|---|---|---|
+| `FigureEightAnchors` | Count Me as One v1 (CMaO) anchors, **unchanged source**, still core Lean only (no Mathlib import) | 80 |
+| `DiracTimeD25` | D25: `ChiralEta` (13), `AlexanderWall` (15), `CircleOdometer` (10); D27: `BhlBoundaryTest` (76) | 38 + 76 |
+| `CMaOBridge` | Proofs joining the two: trefoil walls on S¹ satisfy CMaO's Gluing theorems in ℂ; D25 Alexander polynomials = CMaO Seifert coefficients | 7 |
+
+Toolchain `leanprover/lean4:v4.36.0-rc2`, Mathlib `e8ba86fa9744dd8d90f48c1752bc735f61a4ca81` (the D25/D27 pin).
+CMaO v1 was released on v4.34.1 with no dependencies; its 80 theorems and 11 false controls pass unchanged
+on v4.36.0-rc2. **201 theorems, 0 sorry / admit / native_decide / custom axioms, 16 false controls
+(11 CMaO + 5 new), 201-node / 172-edge relations graph, all checks pass.**
+
+New false controls: `BhlPhi0CoeffOne` (coeff_q1 φ₀ = 1), `BhlPhi0EqM` (φ₀ ≡ M through q¹⁶),
+`Alex41Wall` (Δ₄₁ has a wall at α = 0), `EtaEvenUnderFlip` (η(−D) = η(D)), `OdometerNoCorrection`
+(η_circle(1/4) = 0). Each must fail for a mathematical reason.
+
+Scope (honest): BHL Eqs. (1.5)/(1.7) are proved exactly through q⁴⁸ (plus an all-degree parity
+reduction of (1.5)), not as all-degree identities; the WRT Laplace-transform link (BHL Eqs. 2.1–2.6)
+is not formalized. Edges of kind `external` / `analogy-only` in `RELATIONS.json` are recorded, not proved.
+
+---
+
+The CMaO v1 README follows unchanged.
+
 # figure-eight-anchors-lean
 
 **Jeromie Beasley**
