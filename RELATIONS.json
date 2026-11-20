@@ -1226,6 +1226,91 @@
    "rules": [
     "rule1"
    ]
+  },
+  "D28.fShift_eq": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fAdd_eq": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.mShift_getD": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.mOnePlus_eq": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fOnePlus_eq": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fNegPoch_eq": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fSum_eq": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rep_phi0_fast": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rep_bhlM_fast": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rep_falseTheta_fast": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rep_negInf_fast": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rep129_phi0_sub_bhlM_pos": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.phi0_sub_bhlM_pos": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rep_eq15_reduced_le64": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.eq15_reduced_le64": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rep129_eq17": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.eq17_le128": {
+   "rules": [
+    "rule1"
+   ]
   }
  },
  "external": {
@@ -2198,6 +2283,55 @@
    "note": "N30: term identity behind the raw difference phi0 - M."
   },
   {
+   "from": "DiracTimeD25.BHL.eq17_mod_q49",
+   "to": "D28.eq17_le128",
+   "kind": "generalizes",
+   "witness": "D28.eq17_le128",
+   "note": "BHL Eq. (1.7) extended from q^48 to q^128."
+  },
+  {
+   "from": "D28.eq17_le128",
+   "to": "X:BHL2010",
+   "kind": "anchor",
+   "witness": "D28.eq17_le128",
+   "note": "BHL Eq. (1.7) exact through q^128."
+  },
+  {
+   "from": "DiracTimeD25.BHL.eq15_reduced_le23",
+   "to": "D28.eq15_reduced_le64",
+   "kind": "generalizes",
+   "witness": "D28.eq15_reduced_le64",
+   "note": "BHL Eq. (1.5) reduced form extended from k <= 23 to k <= 64."
+  },
+  {
+   "from": "D28.eq15_reduced_le64",
+   "to": "X:BHL2010",
+   "kind": "anchor",
+   "witness": "D28.eq15_reduced_le64",
+   "note": "BHL Eq. (1.5) reduced, exact for k <= 64."
+  },
+  {
+   "from": "DiracTimeD25.BHL.rep17_phi0_sub_bhlM",
+   "to": "D28.phi0_sub_bhlM_pos",
+   "kind": "kept-difference",
+   "witness": "D28.phi0_sub_bhlM_pos",
+   "note": "N30: the raw difference phi0 - M stays positive through q^128 (was q^16)."
+  },
+  {
+   "from": "D28.rawDiff_term",
+   "to": "D28.phi0_sub_bhlM_pos",
+   "kind": "kept-difference",
+   "witness": "D28.phi0_sub_bhlM_pos",
+   "note": "N30: term identity and finite positivity of the same raw difference."
+  },
+  {
+   "from": "D28.fNegPoch_eq",
+   "to": "D28.rep_bhlM_fast",
+   "kind": "proof-step",
+   "witness": "D28.rep_bhlM_fast",
+   "note": "Linear-time model of (-q)_m, proved equal to the D27 model."
+  },
+  {
    "from": "DiracTimeD25.eta_eq_zero_of_anticommute",
    "to": "DiracTimeD25.eta_eq_zero_of_chiral",
    "kind": "proof-step",
@@ -2569,13 +2703,6 @@
    "note": "Cited in the proof of eq15_iff_coeff."
   },
   {
-   "from": "DiracTimeD25.BHL.coeff_even_add_rescale_neg",
-   "to": "DiracTimeD25.BHL.eq15_reduced_le23",
-   "kind": "proof-step",
-   "witness": "DiracTimeD25.BHL.eq15_reduced_le23",
-   "note": "Its proof cites coeff_even_add_rescale_neg."
-  },
-  {
    "from": "DiracTimeD25.BHL.rep17_phi0",
    "to": "DiracTimeD25.BHL.rep17_phi0_sub_bhlM",
    "kind": "proof-step",
@@ -2672,6 +2799,62 @@
    "kind": "proof-step",
    "witness": "D28.rawDiff_term",
    "note": "Cited in the proof of rawDiff_term."
+  },
+  {
+   "from": "D28.fShift_eq",
+   "to": "D28.fOnePlus_eq",
+   "kind": "proof-step",
+   "witness": "D28.fOnePlus_eq",
+   "note": "Cited in the proof of fOnePlus_eq."
+  },
+  {
+   "from": "D28.fAdd_eq",
+   "to": "D28.fOnePlus_eq",
+   "kind": "proof-step",
+   "witness": "D28.fOnePlus_eq",
+   "note": "Cited in the proof of fOnePlus_eq."
+  },
+  {
+   "from": "D28.mShift_getD",
+   "to": "D28.mOnePlus_eq",
+   "kind": "proof-step",
+   "witness": "D28.mOnePlus_eq",
+   "note": "Cited in the proof of mOnePlus_eq."
+  },
+  {
+   "from": "D28.fSum_eq",
+   "to": "D28.rep_phi0_fast",
+   "kind": "proof-step",
+   "witness": "D28.rep_phi0_fast",
+   "note": "Cited in the proof of rep_phi0_fast."
+  },
+  {
+   "from": "D28.rep_falseTheta_fast",
+   "to": "D28.rep129_eq17",
+   "kind": "proof-step",
+   "witness": "D28.rep129_eq17",
+   "note": "Cited in the proof of rep129_eq17."
+  },
+  {
+   "from": "D28.rep_negInf_fast",
+   "to": "D28.rep129_eq17",
+   "kind": "proof-step",
+   "witness": "D28.rep129_eq17",
+   "note": "Cited in the proof of rep129_eq17."
+  },
+  {
+   "from": "D28.rep129_phi0_sub_bhlM_pos",
+   "to": "D28.phi0_sub_bhlM_pos",
+   "kind": "proof-step",
+   "witness": "D28.phi0_sub_bhlM_pos",
+   "note": "Cited in the proof of phi0_sub_bhlM_pos."
+  },
+  {
+   "from": "D28.rep_eq15_reduced_le64",
+   "to": "D28.eq15_reduced_le64",
+   "kind": "proof-step",
+   "witness": "D28.eq15_reduced_le64",
+   "note": "Cited in the proof of eq15_reduced_le64."
   }
  ],
  "kinds": {

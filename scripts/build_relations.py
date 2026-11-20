@@ -157,7 +157,7 @@ import re as _re
 D, BH, BR = "DiracTimeD25.", "DiracTimeD25.BHL.", "DiracTimeD25.Bridge."
 NEW_SRC = [(D, "DiracTimeD25/ChiralEta.lean"), (D, "DiracTimeD25/AlexanderWall.lean"),
            (D, "DiracTimeD25/CircleOdometer.lean"), (BH, "DiracTimeD25/BhlBoundaryTest.lean"),
-           (BR, "CMaOBridge.lean"), ("D28.", "D28/Easy.lean"), ("D28.", "D28/Algebra.lean"), ("D28.", "D28/RawDiff.lean")]
+           (BR, "CMaOBridge.lean"), ("D28.", "D28/Easy.lean"), ("D28.", "D28/Algebra.lean"), ("D28.", "D28/RawDiff.lean"), ("D28.", "D28/FastModel.lean"), ("D28.", "D28/RawDiffPos.lean"), ("D28.", "D28/Eq15.lean"), ("D28.", "D28/Eq17.lean")]
 _THM = _re.compile(r"^theorem\s+([^\s:({\[]+)", _re.M)
 blocks = []
 for pre, path in NEW_SRC:
@@ -249,6 +249,13 @@ e(D+"pauli_eta_eq_zero", Q+"blockPauli_eta_eq_zero", "generalizes", Q+"blockPaul
 e(D+"eta_eq_zero_of_chiral", Q+"blockPauli_eta_eq_zero", "evaluates-in", Q+"blockPauli_eta_eq_zero", "Killing law with Gamma = blockdiag(sigma_3).")
 e(Q+"pauliSymbol_det_eq_zero_iff", D+"pauliSymbol_isHermitian", "contrast", Q+"pauliSymbol_det_eq_zero_iff", "N10: zero modes of the flat-torus symbol only at a = b = 0 (codimension two).")
 e(Q+"rawDiff_term", BH+"rep17_phi0_sub_bhlM", "kept-difference", Q+"rawDiff_term", "N30: term identity behind the raw difference phi0 - M.")
+e(BH+"eq17_mod_q49", Q+"eq17_le128", "generalizes", Q+"eq17_le128", "BHL Eq. (1.7) extended from q^48 to q^128.")
+e(Q+"eq17_le128", "X:BHL2010", "anchor", Q+"eq17_le128", "BHL Eq. (1.7) exact through q^128.")
+e(BH+"eq15_reduced_le23", Q+"eq15_reduced_le64", "generalizes", Q+"eq15_reduced_le64", "BHL Eq. (1.5) reduced form extended from k <= 23 to k <= 64.")
+e(Q+"eq15_reduced_le64", "X:BHL2010", "anchor", Q+"eq15_reduced_le64", "BHL Eq. (1.5) reduced, exact for k <= 64.")
+e(BH+"rep17_phi0_sub_bhlM", Q+"phi0_sub_bhlM_pos", "kept-difference", Q+"phi0_sub_bhlM_pos", "N30: the raw difference phi0 - M stays positive through q^128 (was q^16).")
+e(Q+"rawDiff_term", Q+"phi0_sub_bhlM_pos", "kept-difference", Q+"phi0_sub_bhlM_pos", "N30: term identity and finite positivity of the same raw difference.")
+e(Q+"fNegPoch_eq", Q+"rep_bhlM_fast", "proof-step", Q+"rep_bhlM_fast", "Linear-time model of (-q)_m, proved equal to the D27 model.")
 # Coverage: one proof-step edge for each new theorem still without an edge.
 _short = {b[1]: b[0] for b in blocks}
 def _cites(body, s): return _re.search(r"(?<![\w.'])" + _re.escape(s) + r"(?![\w'])", body) is not None

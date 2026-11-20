@@ -85,15 +85,35 @@
       "module": "D28.RawDiff",
       "path": "D28/RawDiff.lean",
       "group": "D28"
+    },
+    {
+      "module": "D28.FastModel",
+      "path": "D28/FastModel.lean",
+      "group": "D28"
+    },
+    {
+      "module": "D28.RawDiffPos",
+      "path": "D28/RawDiffPos.lean",
+      "group": "D28"
+    },
+    {
+      "module": "D28.Eq15",
+      "path": "D28/Eq15.lean",
+      "group": "D28"
+    },
+    {
+      "module": "D28.Eq17",
+      "path": "D28/Eq17.lean",
+      "group": "D28"
     }
   ],
-  "expected_theorems": 234,
+  "expected_theorems": 251,
   "expected_theorems_by_group": {
     "CMaO": 80,
     "D25": 38,
     "D27": 76,
     "Bridge": 7,
-    "D28": 33
+    "D28": 50
   },
-  "expected_false_controls": 23
+  "expected_false_controls": 24
 }
