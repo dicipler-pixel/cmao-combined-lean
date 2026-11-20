@@ -97,6 +97,16 @@
       "group": "D28"
     },
     {
+      "module": "D28.FastPsi",
+      "path": "D28/FastPsi.lean",
+      "group": "D28"
+    },
+    {
+      "module": "D28.Qq2Table",
+      "path": "D28/Qq2Table.lean",
+      "group": "D28"
+    },
+    {
       "module": "D28.Eq15",
       "path": "D28/Eq15.lean",
       "group": "D28"
@@ -107,13 +117,13 @@
       "group": "D28"
     }
   ],
-  "expected_theorems": 251,
+  "expected_theorems": 280,
   "expected_theorems_by_group": {
     "CMaO": 80,
     "D25": 38,
     "D27": 76,
     "Bridge": 7,
-    "D28": 50
+    "D28": 79
   },
-  "expected_false_controls": 24
+  "expected_false_controls": 25
 }

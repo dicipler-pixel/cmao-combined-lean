@@ -157,7 +157,7 @@ import re as _re
 D, BH, BR = "DiracTimeD25.", "DiracTimeD25.BHL.", "DiracTimeD25.Bridge."
 NEW_SRC = [(D, "DiracTimeD25/ChiralEta.lean"), (D, "DiracTimeD25/AlexanderWall.lean"),
            (D, "DiracTimeD25/CircleOdometer.lean"), (BH, "DiracTimeD25/BhlBoundaryTest.lean"),
-           (BR, "CMaOBridge.lean"), ("D28.", "D28/Easy.lean"), ("D28.", "D28/Algebra.lean"), ("D28.", "D28/RawDiff.lean"), ("D28.", "D28/FastModel.lean"), ("D28.", "D28/RawDiffPos.lean"), ("D28.", "D28/Eq15.lean"), ("D28.", "D28/Eq17.lean")]
+           (BR, "CMaOBridge.lean"), ("D28.", "D28/Easy.lean"), ("D28.", "D28/Algebra.lean"), ("D28.", "D28/RawDiff.lean"), ("D28.", "D28/FastModel.lean"), ("D28.", "D28/RawDiffPos.lean"), ("D28.", "D28/FastPsi.lean"), ("D28.", "D28/Qq2Table.lean"), ("D28.", "D28/Eq15.lean"), ("D28.", "D28/Eq17.lean")]
 _THM = _re.compile(r"^theorem\s+([^\s:({\[]+)", _re.M)
 blocks = []
 for pre, path in NEW_SRC:
@@ -251,8 +251,13 @@ e(Q+"pauliSymbol_det_eq_zero_iff", D+"pauliSymbol_isHermitian", "contrast", Q+"p
 e(Q+"rawDiff_term", BH+"rep17_phi0_sub_bhlM", "kept-difference", Q+"rawDiff_term", "N30: term identity behind the raw difference phi0 - M.")
 e(BH+"eq17_mod_q49", Q+"eq17_le128", "generalizes", Q+"eq17_le128", "BHL Eq. (1.7) extended from q^48 to q^128.")
 e(Q+"eq17_le128", "X:BHL2010", "anchor", Q+"eq17_le128", "BHL Eq. (1.7) exact through q^128.")
-e(BH+"eq15_reduced_le23", Q+"eq15_reduced_le64", "generalizes", Q+"eq15_reduced_le64", "BHL Eq. (1.5) reduced form extended from k <= 23 to k <= 64.")
-e(Q+"eq15_reduced_le64", "X:BHL2010", "anchor", Q+"eq15_reduced_le64", "BHL Eq. (1.5) reduced, exact for k <= 64.")
+e(BH+"eq15_reduced_le23", Q+"eq15_reduced_le128", "generalizes", Q+"eq15_reduced_le128", "BHL Eq. (1.5) reduced form extended from k <= 23 to k <= 128.")
+e(Q+"eq15_reduced_le128", "X:BHL2010", "anchor", Q+"eq15_reduced_le128", "BHL Eq. (1.5) reduced, exact for k <= 128.")
+e(Q+"eq15_reduced_le128", Q+"eq15_reduced_le64", "generalizes", Q+"eq15_reduced_le64", "k <= 64 as a corollary of k <= 128.")
+e(BH+"eq15_mod_q49", Q+"eq15_mod_q259", "generalizes", Q+"eq15_mod_q259", "BHL Eq. (1.5) unreduced, extended from q^48 to q^258.")
+e(Q+"eq15_reduced_le128", Q+"eq15_mod_q259", "proof-step", Q+"eq15_mod_q259", "Reduced form k <= 128 plus all-degree parity lemmas give Eq. (1.5) mod q^259.")
+e(Q+"eq15_mod_q259", "X:BHL2010", "anchor", Q+"eq15_mod_q259", "BHL Eq. (1.5) 2q^2 phi0(q^2) = psi(q) + psi(-q), exact through q^258.")
+e(Q+"rep_geomInv_mul", Q+"rep_qq2Inv_fast", "proof-step", Q+"rep_qq2Inv_fast", "1/(1-q^a) as the recurrence g_k = f_k + g_(k-a).")
 e(BH+"rep17_phi0_sub_bhlM", Q+"phi0_sub_bhlM_pos", "kept-difference", Q+"phi0_sub_bhlM_pos", "N30: the raw difference phi0 - M stays positive through q^128 (was q^16).")
 e(Q+"rawDiff_term", Q+"phi0_sub_bhlM_pos", "kept-difference", Q+"phi0_sub_bhlM_pos", "N30: term identity and finite positivity of the same raw difference.")
 e(Q+"fNegPoch_eq", Q+"rep_bhlM_fast", "proof-step", Q+"rep_bhlM_fast", "Linear-time model of (-q)_m, proved equal to the D27 model.")

@@ -1292,12 +1292,157 @@
     "rule1"
    ]
   },
+  "D28.length_geomPre": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.getD_geomPre_stable": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.getD_geomPre": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rep_geomInv_mul": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rep_qq2Inv_fast": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rep_psi_fast": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fSum_congr": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_1": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_2": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_3": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_4": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_5": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_6": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_7": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_8": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_9": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_10": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_11": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_12": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_13": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_14": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_15": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_16": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_17": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.fQq2Inv_259_tab": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rep259_psi_tab": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rep_eq15_reduced_le128": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.eq15_reduced_le128": {
+   "rules": [
+    "rule1"
+   ]
+  },
   "D28.rep_eq15_reduced_le64": {
    "rules": [
     "rule1"
    ]
   },
   "D28.eq15_reduced_le64": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.eq15_mod_q259": {
    "rules": [
     "rule1"
    ]
@@ -2298,17 +2443,52 @@
   },
   {
    "from": "DiracTimeD25.BHL.eq15_reduced_le23",
+   "to": "D28.eq15_reduced_le128",
+   "kind": "generalizes",
+   "witness": "D28.eq15_reduced_le128",
+   "note": "BHL Eq. (1.5) reduced form extended from k <= 23 to k <= 128."
+  },
+  {
+   "from": "D28.eq15_reduced_le128",
+   "to": "X:BHL2010",
+   "kind": "anchor",
+   "witness": "D28.eq15_reduced_le128",
+   "note": "BHL Eq. (1.5) reduced, exact for k <= 128."
+  },
+  {
+   "from": "D28.eq15_reduced_le128",
    "to": "D28.eq15_reduced_le64",
    "kind": "generalizes",
    "witness": "D28.eq15_reduced_le64",
-   "note": "BHL Eq. (1.5) reduced form extended from k <= 23 to k <= 64."
+   "note": "k <= 64 as a corollary of k <= 128."
   },
   {
-   "from": "D28.eq15_reduced_le64",
+   "from": "DiracTimeD25.BHL.eq15_mod_q49",
+   "to": "D28.eq15_mod_q259",
+   "kind": "generalizes",
+   "witness": "D28.eq15_mod_q259",
+   "note": "BHL Eq. (1.5) unreduced, extended from q^48 to q^258."
+  },
+  {
+   "from": "D28.eq15_reduced_le128",
+   "to": "D28.eq15_mod_q259",
+   "kind": "proof-step",
+   "witness": "D28.eq15_mod_q259",
+   "note": "Reduced form k <= 128 plus all-degree parity lemmas give Eq. (1.5) mod q^259."
+  },
+  {
+   "from": "D28.eq15_mod_q259",
    "to": "X:BHL2010",
    "kind": "anchor",
-   "witness": "D28.eq15_reduced_le64",
-   "note": "BHL Eq. (1.5) reduced, exact for k <= 64."
+   "witness": "D28.eq15_mod_q259",
+   "note": "BHL Eq. (1.5) 2q^2 phi0(q^2) = psi(q) + psi(-q), exact through q^258."
+  },
+  {
+   "from": "D28.rep_geomInv_mul",
+   "to": "D28.rep_qq2Inv_fast",
+   "kind": "proof-step",
+   "witness": "D28.rep_qq2Inv_fast",
+   "note": "1/(1-q^a) as the recurrence g_k = f_k + g_(k-a)."
   },
   {
    "from": "DiracTimeD25.BHL.rep17_phi0_sub_bhlM",
@@ -2850,11 +3030,116 @@
    "note": "Cited in the proof of phi0_sub_bhlM_pos."
   },
   {
-   "from": "D28.rep_eq15_reduced_le64",
-   "to": "D28.eq15_reduced_le64",
+   "from": "D28.length_geomPre",
+   "to": "D28.getD_geomPre_stable",
    "kind": "proof-step",
-   "witness": "D28.eq15_reduced_le64",
-   "note": "Cited in the proof of eq15_reduced_le64."
+   "witness": "D28.getD_geomPre_stable",
+   "note": "Cited in the proof of getD_geomPre_stable."
+  },
+  {
+   "from": "D28.getD_geomPre",
+   "to": "D28.rep_geomInv_mul",
+   "kind": "proof-step",
+   "witness": "D28.rep_geomInv_mul",
+   "note": "Cited in the proof of rep_geomInv_mul."
+  },
+  {
+   "from": "D28.rep_psi_fast",
+   "to": "D28.rep259_psi_tab",
+   "kind": "proof-step",
+   "witness": "D28.rep259_psi_tab",
+   "note": "Cited in the proof of rep259_psi_tab."
+  },
+  {
+   "from": "D28.fSum_congr",
+   "to": "D28.rep259_psi_tab",
+   "kind": "proof-step",
+   "witness": "D28.rep259_psi_tab",
+   "note": "Cited in the proof of rep259_psi_tab."
+  },
+  {
+   "from": "D28.fQq2Inv_259_1",
+   "to": "D28.fQq2Inv_259_2",
+   "kind": "proof-step",
+   "witness": "D28.fQq2Inv_259_2",
+   "note": "Cited in the proof of fQq2Inv_259_2."
+  },
+  {
+   "from": "D28.fQq2Inv_259_3",
+   "to": "D28.fQq2Inv_259_4",
+   "kind": "proof-step",
+   "witness": "D28.fQq2Inv_259_4",
+   "note": "Cited in the proof of fQq2Inv_259_4."
+  },
+  {
+   "from": "D28.fQq2Inv_259_5",
+   "to": "D28.fQq2Inv_259_6",
+   "kind": "proof-step",
+   "witness": "D28.fQq2Inv_259_6",
+   "note": "Cited in the proof of fQq2Inv_259_6."
+  },
+  {
+   "from": "D28.fQq2Inv_259_7",
+   "to": "D28.fQq2Inv_259_8",
+   "kind": "proof-step",
+   "witness": "D28.fQq2Inv_259_8",
+   "note": "Cited in the proof of fQq2Inv_259_8."
+  },
+  {
+   "from": "D28.fQq2Inv_259_9",
+   "to": "D28.fQq2Inv_259_10",
+   "kind": "proof-step",
+   "witness": "D28.fQq2Inv_259_10",
+   "note": "Cited in the proof of fQq2Inv_259_10."
+  },
+  {
+   "from": "D28.fQq2Inv_259_11",
+   "to": "D28.fQq2Inv_259_12",
+   "kind": "proof-step",
+   "witness": "D28.fQq2Inv_259_12",
+   "note": "Cited in the proof of fQq2Inv_259_12."
+  },
+  {
+   "from": "D28.fQq2Inv_259_13",
+   "to": "D28.fQq2Inv_259_14",
+   "kind": "proof-step",
+   "witness": "D28.fQq2Inv_259_14",
+   "note": "Cited in the proof of fQq2Inv_259_14."
+  },
+  {
+   "from": "D28.fQq2Inv_259_15",
+   "to": "D28.fQq2Inv_259_16",
+   "kind": "proof-step",
+   "witness": "D28.fQq2Inv_259_16",
+   "note": "Cited in the proof of fQq2Inv_259_16."
+  },
+  {
+   "from": "D28.fQq2Inv_259_16",
+   "to": "D28.fQq2Inv_259_17",
+   "kind": "proof-step",
+   "witness": "D28.fQq2Inv_259_17",
+   "note": "Its proof cites fQq2Inv_259_16."
+  },
+  {
+   "from": "D28.fQq2Inv_259_tab",
+   "to": "D28.rep259_psi_tab",
+   "kind": "proof-step",
+   "witness": "D28.rep259_psi_tab",
+   "note": "Cited in the proof of rep259_psi_tab."
+  },
+  {
+   "from": "D28.rep_eq15_reduced_le128",
+   "to": "D28.eq15_reduced_le128",
+   "kind": "proof-step",
+   "witness": "D28.eq15_reduced_le128",
+   "note": "Cited in the proof of eq15_reduced_le128."
+  },
+  {
+   "from": "DiracTimeD25.BHL.getD_rep_of_lt",
+   "to": "D28.rep_eq15_reduced_le64",
+   "kind": "proof-step",
+   "witness": "D28.rep_eq15_reduced_le64",
+   "note": "Its proof cites getD_rep_of_lt."
   }
  ],
  "kinds": {

@@ -19,27 +19,29 @@
       "D28.RawDiff": true,
       "D28.FastModel": true,
       "D28.RawDiffPos": true,
+      "D28.FastPsi": true,
+      "D28.Qq2Table": true,
       "D28.Eq15": true,
       "D28.Eq17": true
     },
     "source_scan_clean": true,
     "axiom_audit": true,
     "inventory": {
-      "found": 251,
-      "expected": 251,
+      "found": 280,
+      "expected": 280,
       "by_group": {
         "CMaO": 80,
         "D25": 38,
         "D27": 76,
         "Bridge": 7,
-        "D28": 50
+        "D28": 79
       },
       "expected_by_group": {
         "CMaO": 80,
         "D25": 38,
         "D27": 76,
         "Bridge": 7,
-        "D28": 50
+        "D28": 79
       },
       "duplicates": [],
       "ok": true
@@ -60,6 +62,10 @@
       "D28Eq15IndexShift.lean": {
         "rejected_for_math_reason": true,
         "message": "/workspace/lean_green/cmao_combined_lean/FalseControls/D28Eq15IndexShift.lean:6:30: error: Tactic `decide` proved that the proposition"
+      },
+      "D28Eq15IndexShift128.lean": {
+        "rejected_for_math_reason": true,
+        "message": "/workspace/lean_green/cmao_combined_lean/FalseControls/D28Eq15IndexShift128.lean:8:2: error: Tactic `decide` proved that the proposition"
       },
       "D28LM6SignFlip.lean": {
         "rejected_for_math_reason": true,
@@ -144,8 +150,8 @@
     },
     "relations_false_control_rejected": true,
     "relations": {
-      "nodes": 251,
-      "edges": 218,
+      "nodes": 280,
+      "edges": 238,
       "analogy_only_edges": 2,
       "external_edges": 17,
       "problems": [],
@@ -1251,12 +1257,117 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "D28.length_geomPre": [
+      "propext"
+    ],
+    "D28.getD_geomPre_stable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "D28.getD_geomPre": [
+      "propext",
+      "Quot.sound"
+    ],
+    "D28.rep_geomInv_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "D28.rep_qq2Inv_fast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "D28.rep_psi_fast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "D28.fSum_congr": [
+      "propext",
+      "Quot.sound"
+    ],
+    "D28.fQq2Inv_259_1": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_2": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_3": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_4": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_5": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_6": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_7": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_8": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_9": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_10": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_11": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_12": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_13": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_14": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_15": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_16": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_17": [
+      "propext"
+    ],
+    "D28.fQq2Inv_259_tab": [
+      "propext",
+      "Quot.sound"
+    ],
+    "D28.rep259_psi_tab": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "D28.rep_eq15_reduced_le128": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "D28.eq15_reduced_le128": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "D28.rep_eq15_reduced_le64": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
     "D28.eq15_reduced_le64": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "D28.eq15_mod_q259": [
       "propext",
       "Classical.choice",
       "Quot.sound"
@@ -1276,12 +1387,14 @@
     "CMaOBridge.lean": "7511459a3c26d046f019a7f604fbbd593061792eba7445e60838b378e07f902b",
     "D28/Algebra.lean": "27d35593bdc0daeb34d8bdc9bcde6aca8190700f0d67f6fd23685a41322ff415",
     "D28/Easy.lean": "f487d3452b680206d05450f72b827f5e2395edb66c53f800a3204f46990641f0",
-    "D28/Eq15.lean": "e31a635bea0aca368f2c6c044f9675f0ea2b25b24bd73a680e8ad5f1080f5463",
+    "D28/Eq15.lean": "e620909b0910d7a7de5a6ce44e8e82cf8560a819d735aa1e3fb5ea5d32eb0cc3",
     "D28/Eq17.lean": "5a9674774f1289d56f644da03b6bd5c07213c49c2e7196d6d9e38eadd5b3b49a",
     "D28/FastModel.lean": "0e06ff710b9878afaea6d076c24c9820dc1f2e8ccbe529fad2f9e48fc35f7a18",
+    "D28/FastPsi.lean": "026eb41d4698ec8110d162583982e1aff398172fb38b01320698da6db1d2e8ca",
+    "D28/Qq2Table.lean": "82755589b0900246036bb8871f6d8bef8bacc51c17b17ee1c88217f2effb8d47",
     "D28/RawDiff.lean": "1c445390923dcf0ac1bbd9ae91485013e08c35e5dcc534875921158bfe15aa6c",
     "D28/RawDiffPos.lean": "68e3b9ce5db0f85d335fcc090e2069d590b7787938caef42469fb50edd71dc21",
-    "D28.lean": "0b5019d10af17ed243c4a85fed87932709498dfe0495aab8e87d7694bcc8a3d2",
+    "D28.lean": "3a4fb4cc711a00c9ff8736b4fd5b09e94ce93f033a0217e228fa58672ddae910",
     "DiracTimeD25/AlexanderWall.lean": "ebf51c0d966457154a578f51401ad53871c1b84fdab8c7fec95004437dd5c6f5",
     "DiracTimeD25/BhlBoundaryTest.lean": "9b805a1a5c48b4b0a06bd4b0a76d18fe147a4d5a4666c7c66c649d4d6e5f5ab4",
     "DiracTimeD25/ChiralEta.lean": "120ba005ad1b2da39beb2f8e981ddbea06ccd95483f5740367951f59c3aebab2",
@@ -1291,6 +1404,7 @@
     "FalseControls/BhlPhi0CoeffOne.lean": "8f1295e89c75f1bb10620704f293ec19a3b659a6ae57b6aec7c269f35847b8e8",
     "FalseControls/BhlPhi0EqM.lean": "f733bc45965cc960e8ac596caa7447a977e572720875940fc0fa4c5b83a7cc43",
     "FalseControls/D28Eq15IndexShift.lean": "39b9d70bd7a95d7e12a2374e46d83da2bbb2535359a0e07f3ee9c7785bbe83ce",
+    "FalseControls/D28Eq15IndexShift128.lean": "23a2291fcd22b9c5439f7a9211c0b5322260effc93e3ed6851f52af11539c31f",
     "FalseControls/D28LM6SignFlip.lean": "ce79ed3dd0b644bbc0fc78af34c6c6f6252f071c0205c442e295dddbb02b27f6",
     "FalseControls/D28LitherlandWrong.lean": "c94172bfd518c7f63f65519c69d5963f5967054f4ac3adcce45ec2e9cc4bf341",
     "FalseControls/D28MoserSwap.lean": "032fa2b441c5d231445692494107425b59e9c77c8b8aaf94e418336b803fd155",
@@ -1319,7 +1433,7 @@
     "FigureEightAnchors/Monodromy.lean": "a18241a081cd186ae510e206d724e5a6bd7655ef93be4cf91066d526c10b5ffa",
     "FigureEightAnchors/Riley.lean": "c188898892cbdce4b48910a7a1cef99dd32e1a479379fdabd181ea037cdf2e00",
     "FigureEightAnchors.lean": "bb732d65638f0c019044bca91077638ad382c00c07b527fb2dbd07ff2fd2e082",
-    "RELATIONS.json": "2182437569ac43ccff8a60e88c34e69f5b292a13a336e6970cb65b0ec41d054b",
+    "RELATIONS.json": "3499ff2ac33185b384e437e7917997771be368dca76fb105be86002dc1ad4090",
     "lake-manifest.json": "646c350f05a7fc66a28fb3c324f2e5dbcc9bf67712720ef63b2499d691f1adcf",
     "lakefile.toml": "5efe19ef24f36f793b8905f7aedc4547929e243eacc57d1eae9bb560af044878",
     "lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
