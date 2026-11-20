@@ -157,7 +157,7 @@ import re as _re
 D, BH, BR = "DiracTimeD25.", "DiracTimeD25.BHL.", "DiracTimeD25.Bridge."
 NEW_SRC = [(D, "DiracTimeD25/ChiralEta.lean"), (D, "DiracTimeD25/AlexanderWall.lean"),
            (D, "DiracTimeD25/CircleOdometer.lean"), (BH, "DiracTimeD25/BhlBoundaryTest.lean"),
-           (BR, "CMaOBridge.lean"), ("D28.", "D28/Easy.lean")]
+           (BR, "CMaOBridge.lean"), ("D28.", "D28/Easy.lean"), ("D28.", "D28/Algebra.lean"), ("D28.", "D28/RawDiff.lean")]
 _THM = _re.compile(r"^theorem\s+([^\s:({\[]+)", _re.M)
 blocks = []
 for pre, path in NEW_SRC:
@@ -233,6 +233,22 @@ e(Q+"moser_fibre_orders", "X:BHL2010", "anchor", Q+"moser_fibre_orders", "N31: +
 e(Q+"moser_fibre_orders", Q+"orbifold_euler", "same-value", Q+"orbifold_euler", "N33: fibre orders 4, 8 give orbifold Euler characteristics 1/12 and -1/24.")
 e(Q+"lens_L21", Q+"moser_fibre_orders", "contrast", Q+"lens_L21", "N33: lens control L(2,1), q^2 = -1 mod p.")
 e(Q+"shell_sum", "X:D28-statements", "external", Q+"shell_sum", "N41: S^2 shell sum 2n^2.")
+e(Q+"golden_pow_ten", "X:Q1", "anchor", Q+"golden_pow_ten", "K16: phi^10 = (123 + 55 sqrt5)/2, the Q1 convergence ratio.")
+e(Q+"q1_ratio", Q+"golden_pow_ten", "same-value", Q+"q1_ratio", "K16: the Q1 companion-root ratio (297+135 sqrt5)/(135 sqrt5-297) equals phi^10.")
+e(Q+"q1_char_roots", Q+"q1_ratio", "same-root", Q+"q1_char_roots", "K16: the two companion roots (-297 +- 135 sqrt5)/4 whose ratio is phi^10.")
+e(Q+"golden_pow_ten", Q+"golden_pow_ten_add_inv", "proof-step", Q+"golden_pow_ten_add_inv", "phi^10 + phi^-10 = 123.")
+e(L+"golden_squared", Q+"golden_sq", "same-polynomial", Q+"golden_sq", "phi^2 = phi + 1 in R (CMaO golden ladder).")
+e(Q+"alexT34_factor_ring", D+"alex31_poly_circle_eq_zero_iff", "same-polynomial", Q+"alexT34_circle_eq_zero_iff", "N15: Delta_{T(3,4)} = (t^2 - t + 1)(t^4 - t^2 + 1): the trefoil factor carries the walls at +-1/6.")
+e(Q+"alexT34_circle_eq_zero_iff", Q+"alexT34_circle_eq_zero_iff_fract", "proof-step", Q+"alexT34_circle_eq_zero_iff_fract", "N15: the six unit-circle walls of 8_19 = T(3,4).")
+e(Q+"alexT34_cos", Q+"alexT34_circle_eq_zero_iff", "same-polynomial", Q+"alexT34_cos", "N15: on S^1, z^-3 Delta = 2cos3x - 2cos2x + 1 = (2cos x - 1)(4cos^2 x - 3).")
+e(Q+"alexT34_torus_formula", Q+"alexT34_factor", "same-polynomial", Q+"alexT34_factor", "N15: torus-knot formula and its trefoil factorisation of one polynomial.")
+e(Q+"lt23_window", D+"alex31_circle_eq_zero_iff", "boundary", Q+"lt23_window", "N16/N17: the trefoil Litherland window jumps exactly at the Alexander walls alpha = 1/6, 5/6.")
+e(Q+"lt23_values", Q+"lt34_values", "contrast", Q+"lt34_values", "N16/N17: Litherland counts for T(2,3) and T(3,4).")
+e(Q+"lt23_values", "X:D28-statements", "external", Q+"lt23_values", "Litherland 1979: the count equals the Levine-Tristram signature (cited, not formalised).")
+e(D+"pauli_eta_eq_zero", Q+"blockPauli_eta_eq_zero", "generalizes", Q+"blockPauli_eta_eq_zero", "N11: the 2x2 killing law extended to any block-diagonal sum of flat-torus symbols.")
+e(D+"eta_eq_zero_of_chiral", Q+"blockPauli_eta_eq_zero", "evaluates-in", Q+"blockPauli_eta_eq_zero", "Killing law with Gamma = blockdiag(sigma_3).")
+e(Q+"pauliSymbol_det_eq_zero_iff", D+"pauliSymbol_isHermitian", "contrast", Q+"pauliSymbol_det_eq_zero_iff", "N10: zero modes of the flat-torus symbol only at a = b = 0 (codimension two).")
+e(Q+"rawDiff_term", BH+"rep17_phi0_sub_bhlM", "kept-difference", Q+"rawDiff_term", "N30: term identity behind the raw difference phi0 - M.")
 # Coverage: one proof-step edge for each new theorem still without an edge.
 _short = {b[1]: b[0] for b in blocks}
 def _cites(body, s): return _re.search(r"(?<![\w.'])" + _re.escape(s) + r"(?![\w'])", body) is not None

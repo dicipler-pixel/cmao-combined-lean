@@ -75,15 +75,25 @@
       "module": "D28.Easy",
       "path": "D28/Easy.lean",
       "group": "D28"
+    },
+    {
+      "module": "D28.Algebra",
+      "path": "D28/Algebra.lean",
+      "group": "D28"
+    },
+    {
+      "module": "D28.RawDiff",
+      "path": "D28/RawDiff.lean",
+      "group": "D28"
     }
   ],
-  "expected_theorems": 210,
+  "expected_theorems": 234,
   "expected_theorems_by_group": {
     "CMaO": 80,
     "D25": 38,
     "D27": 76,
     "Bridge": 7,
-    "D28": 9
+    "D28": 33
   },
-  "expected_false_controls": 20
+  "expected_false_controls": 23
 }

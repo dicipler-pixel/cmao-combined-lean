@@ -1106,6 +1106,126 @@
    "rules": [
     "rule1"
    ]
+  },
+  "D28.sqrt5_sq": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.q1_ratio": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.golden_sq": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.golden_pow_ten": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.golden_pow_ten_add_inv": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.q1_char_roots": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.alexT34_torus_formula": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.alexT34_cos": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.alexT34_factor": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.alexT34_factor_ring": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.circ_sq": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.alexT34_circle_eq_zero_iff": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.alexT34_circle_eq_zero_iff_fract": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.lt23_values": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.lt34_values": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.lt23_window": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.pauliSymbol_det": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.pauliSymbol_det_eq_zero_iff": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.blockPauli_isHermitian": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.block\u03c3\u2083_mul_self": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.block\u03c3\u2083_blockPauli": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.blockPauli_eta_eq_zero": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.negPoch_eq_prod_Icc": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.rawDiff_term": {
+   "rules": [
+    "rule1"
+   ]
   }
  },
  "external": {
@@ -1966,6 +2086,118 @@
    "note": "N41: S^2 shell sum 2n^2."
   },
   {
+   "from": "D28.golden_pow_ten",
+   "to": "X:Q1",
+   "kind": "anchor",
+   "witness": "D28.golden_pow_ten",
+   "note": "K16: phi^10 = (123 + 55 sqrt5)/2, the Q1 convergence ratio."
+  },
+  {
+   "from": "D28.q1_ratio",
+   "to": "D28.golden_pow_ten",
+   "kind": "same-value",
+   "witness": "D28.q1_ratio",
+   "note": "K16: the Q1 companion-root ratio (297+135 sqrt5)/(135 sqrt5-297) equals phi^10."
+  },
+  {
+   "from": "D28.q1_char_roots",
+   "to": "D28.q1_ratio",
+   "kind": "same-root",
+   "witness": "D28.q1_char_roots",
+   "note": "K16: the two companion roots (-297 +- 135 sqrt5)/4 whose ratio is phi^10."
+  },
+  {
+   "from": "D28.golden_pow_ten",
+   "to": "D28.golden_pow_ten_add_inv",
+   "kind": "proof-step",
+   "witness": "D28.golden_pow_ten_add_inv",
+   "note": "phi^10 + phi^-10 = 123."
+  },
+  {
+   "from": "FigureEightAnchors.Ladder.golden_squared",
+   "to": "D28.golden_sq",
+   "kind": "same-polynomial",
+   "witness": "D28.golden_sq",
+   "note": "phi^2 = phi + 1 in R (CMaO golden ladder)."
+  },
+  {
+   "from": "D28.alexT34_factor_ring",
+   "to": "DiracTimeD25.alex31_poly_circle_eq_zero_iff",
+   "kind": "same-polynomial",
+   "witness": "D28.alexT34_circle_eq_zero_iff",
+   "note": "N15: Delta_{T(3,4)} = (t^2 - t + 1)(t^4 - t^2 + 1): the trefoil factor carries the walls at +-1/6."
+  },
+  {
+   "from": "D28.alexT34_circle_eq_zero_iff",
+   "to": "D28.alexT34_circle_eq_zero_iff_fract",
+   "kind": "proof-step",
+   "witness": "D28.alexT34_circle_eq_zero_iff_fract",
+   "note": "N15: the six unit-circle walls of 8_19 = T(3,4)."
+  },
+  {
+   "from": "D28.alexT34_cos",
+   "to": "D28.alexT34_circle_eq_zero_iff",
+   "kind": "same-polynomial",
+   "witness": "D28.alexT34_cos",
+   "note": "N15: on S^1, z^-3 Delta = 2cos3x - 2cos2x + 1 = (2cos x - 1)(4cos^2 x - 3)."
+  },
+  {
+   "from": "D28.alexT34_torus_formula",
+   "to": "D28.alexT34_factor",
+   "kind": "same-polynomial",
+   "witness": "D28.alexT34_factor",
+   "note": "N15: torus-knot formula and its trefoil factorisation of one polynomial."
+  },
+  {
+   "from": "D28.lt23_window",
+   "to": "DiracTimeD25.alex31_circle_eq_zero_iff",
+   "kind": "boundary",
+   "witness": "D28.lt23_window",
+   "note": "N16/N17: the trefoil Litherland window jumps exactly at the Alexander walls alpha = 1/6, 5/6."
+  },
+  {
+   "from": "D28.lt23_values",
+   "to": "D28.lt34_values",
+   "kind": "contrast",
+   "witness": "D28.lt34_values",
+   "note": "N16/N17: Litherland counts for T(2,3) and T(3,4)."
+  },
+  {
+   "from": "D28.lt23_values",
+   "to": "X:D28-statements",
+   "kind": "external",
+   "witness": "D28.lt23_values",
+   "note": "Litherland 1979: the count equals the Levine-Tristram signature (cited, not formalised)."
+  },
+  {
+   "from": "DiracTimeD25.pauli_eta_eq_zero",
+   "to": "D28.blockPauli_eta_eq_zero",
+   "kind": "generalizes",
+   "witness": "D28.blockPauli_eta_eq_zero",
+   "note": "N11: the 2x2 killing law extended to any block-diagonal sum of flat-torus symbols."
+  },
+  {
+   "from": "DiracTimeD25.eta_eq_zero_of_chiral",
+   "to": "D28.blockPauli_eta_eq_zero",
+   "kind": "evaluates-in",
+   "witness": "D28.blockPauli_eta_eq_zero",
+   "note": "Killing law with Gamma = blockdiag(sigma_3)."
+  },
+  {
+   "from": "D28.pauliSymbol_det_eq_zero_iff",
+   "to": "DiracTimeD25.pauliSymbol_isHermitian",
+   "kind": "contrast",
+   "witness": "D28.pauliSymbol_det_eq_zero_iff",
+   "note": "N10: zero modes of the flat-torus symbol only at a = b = 0 (codimension two)."
+  },
+  {
+   "from": "D28.rawDiff_term",
+   "to": "DiracTimeD25.BHL.rep17_phi0_sub_bhlM",
+   "kind": "kept-difference",
+   "witness": "D28.rawDiff_term",
+   "note": "N30: term identity behind the raw difference phi0 - M."
+  },
+  {
    "from": "DiracTimeD25.eta_eq_zero_of_anticommute",
    "to": "DiracTimeD25.eta_eq_zero_of_chiral",
    "kind": "proof-step",
@@ -1978,13 +2210,6 @@
    "kind": "proof-step",
    "witness": "DiracTimeD25.eta_eq_zero_of_unitary_conj",
    "note": "Its proof cites eta_eq_zero_of_anticommute."
-  },
-  {
-   "from": "DiracTimeD25.pauliSymbol_isHermitian",
-   "to": "DiracTimeD25.pauli_eta_eq_zero",
-   "kind": "proof-step",
-   "witness": "DiracTimeD25.pauli_eta_eq_zero",
-   "note": "Cited in the proof of pauli_eta_eq_zero."
   },
   {
    "from": "DiracTimeD25.\u03c3\u2083_mul_self",
@@ -2398,6 +2623,55 @@
    "kind": "proof-step",
    "witness": "DiracTimeD25.Bridge.alex41_eq_seifert",
    "note": "Its proof cites alex41_poly."
+  },
+  {
+   "from": "D28.sqrt5_sq",
+   "to": "D28.q1_ratio",
+   "kind": "proof-step",
+   "witness": "D28.q1_ratio",
+   "note": "Cited in the proof of q1_ratio."
+  },
+  {
+   "from": "D28.circ_sq",
+   "to": "D28.alexT34_circle_eq_zero_iff",
+   "kind": "proof-step",
+   "witness": "D28.alexT34_circle_eq_zero_iff",
+   "note": "Cited in the proof of alexT34_circle_eq_zero_iff."
+  },
+  {
+   "from": "D28.pauliSymbol_det",
+   "to": "D28.pauliSymbol_det_eq_zero_iff",
+   "kind": "proof-step",
+   "witness": "D28.pauliSymbol_det_eq_zero_iff",
+   "note": "Cited in the proof of pauliSymbol_det_eq_zero_iff."
+  },
+  {
+   "from": "D28.blockPauli_isHermitian",
+   "to": "D28.blockPauli_eta_eq_zero",
+   "kind": "proof-step",
+   "witness": "D28.blockPauli_eta_eq_zero",
+   "note": "Cited in the proof of blockPauli_eta_eq_zero."
+  },
+  {
+   "from": "D28.block\u03c3\u2083_mul_self",
+   "to": "D28.blockPauli_eta_eq_zero",
+   "kind": "proof-step",
+   "witness": "D28.blockPauli_eta_eq_zero",
+   "note": "Cited in the proof of blockPauli_eta_eq_zero."
+  },
+  {
+   "from": "D28.block\u03c3\u2083_blockPauli",
+   "to": "D28.blockPauli_eta_eq_zero",
+   "kind": "proof-step",
+   "witness": "D28.blockPauli_eta_eq_zero",
+   "note": "Cited in the proof of blockPauli_eta_eq_zero."
+  },
+  {
+   "from": "D28.negPoch_eq_prod_Icc",
+   "to": "D28.rawDiff_term",
+   "kind": "proof-step",
+   "witness": "D28.rawDiff_term",
+   "note": "Cited in the proof of rawDiff_term."
   }
  ],
  "kinds": {
