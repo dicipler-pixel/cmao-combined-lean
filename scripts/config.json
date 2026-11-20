@@ -2,11 +2,13 @@
   "roots": [
     "FigureEightAnchors",
     "DiracTimeD25",
-    "CMaOBridge"
+    "CMaOBridge",
+    "D28"
   ],
   "root_files": [
     "FigureEightAnchors.lean",
-    "DiracTimeD25.lean"
+    "DiracTimeD25.lean",
+    "D28.lean"
   ],
   "modules": [
     {
@@ -68,14 +70,20 @@
       "module": "CMaOBridge",
       "path": "CMaOBridge.lean",
       "group": "Bridge"
+    },
+    {
+      "module": "D28.Easy",
+      "path": "D28/Easy.lean",
+      "group": "D28"
     }
   ],
-  "expected_theorems": 201,
+  "expected_theorems": 210,
   "expected_theorems_by_group": {
     "CMaO": 80,
     "D25": 38,
     "D27": 76,
-    "Bridge": 7
+    "Bridge": 7,
+    "D28": 9
   },
-  "expected_false_controls": 16
+  "expected_false_controls": 20
 }

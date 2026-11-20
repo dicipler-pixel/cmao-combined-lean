@@ -1061,6 +1061,51 @@
    "rules": [
     "rule1"
    ]
+  },
+  "D28.dirac_cmao_LM6": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.etaCircle_three_quarter": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.etaCircle_five_quarter": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.odometer_no_crossing": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.odometer_one_crossing": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.moser_fibre_orders": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.orbifold_euler": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.lens_L21": {
+   "rules": [
+    "rule1"
+   ]
+  },
+  "D28.shell_sum": {
+   "rules": [
+    "rule1"
+   ]
   }
  },
  "external": {
@@ -1076,7 +1121,8 @@
   "X:votkp-chiral-vortex": "votkp-lean old-Grok-chats salvage: 'chiral vortex knot of memory' = the VOTKP electron chain (section F).",
   "X:DT-audit": "Ink, dirac_builds_audit_v1 (Dirac Time / VOTKP old-chats pipeline): the three exact DT-O14 survivors -- chiral eta killing law, Alexander wall criterion on S^1, circle odometer DT-E15.",
   "X:BHL2010": "K. Bringmann, K. Hikami, J. Lovejoy, 'On the modularity of the unified WRT invariants of certain Seifert manifolds' (M(2,3,8), M(2,3,4) from +-2 surgery on the trefoil), Thms 1.1-1.2, Eqs. (1.3)-(1.7).",
-  "X:APS": "Atiyah-Patodi-Singer spectral asymmetry: eta(D) = signed eigenvalue count; finite-dimensional version formalized here."
+  "X:APS": "Atiyah-Patodi-Singer spectral asymmetry: eta(D) = signed eigenvalue count; finite-dimensional version formalized here.",
+  "X:D28-statements": "Ink, D28 new_lean_statements_v1: exact claims of combined_paper_v1.tex not previously proved in Lean."
  },
  "edges": [
   {
@@ -1848,6 +1894,76 @@
    "kind": "external",
    "witness": "DiracTimeD25.BHL.phi0_ne_bhlM",
    "note": "Strict separation of the two BHL q-series at q^1; the WRT Laplace-transform link (Eqs. 2.1-2.6) is NOT formalized."
+  },
+  {
+   "from": "D28.dirac_cmao_LM6",
+   "to": "X:D28-statements",
+   "kind": "external",
+   "witness": "D28.dirac_cmao_LM6",
+   "note": "N37: Dirac Time L = -M^-6 is CMaO L*M^6 = -1."
+  },
+  {
+   "from": "D28.odometer_no_crossing",
+   "to": "D28.odometer_one_crossing",
+   "kind": "contrast",
+   "witness": "D28.odometer_one_crossing",
+   "note": "N22: no crossing yet Delta eta = -1; one crossing yet Delta eta = 0, so Delta eta != 2 SF."
+  },
+  {
+   "from": "DiracTimeD25.etaCircle_quarter",
+   "to": "D28.odometer_no_crossing",
+   "kind": "proof-step",
+   "witness": "D28.odometer_no_crossing",
+   "note": "Uses eta(1/4) = 1/2."
+  },
+  {
+   "from": "DiracTimeD25.etaCircle_add_one",
+   "to": "D28.etaCircle_five_quarter",
+   "kind": "proof-step",
+   "witness": "D28.etaCircle_five_quarter",
+   "note": "eta is 1-periodic: eta(5/4) = eta(1/4)."
+  },
+  {
+   "from": "D28.etaCircle_three_quarter",
+   "to": "D28.odometer_no_crossing",
+   "kind": "proof-step",
+   "witness": "D28.odometer_no_crossing",
+   "note": "Uses eta(3/4) = -1/2."
+  },
+  {
+   "from": "D28.etaCircle_five_quarter",
+   "to": "D28.odometer_one_crossing",
+   "kind": "proof-step",
+   "witness": "D28.odometer_one_crossing",
+   "note": "Uses eta(5/4) = 1/2."
+  },
+  {
+   "from": "D28.moser_fibre_orders",
+   "to": "X:BHL2010",
+   "kind": "anchor",
+   "witness": "D28.moser_fibre_orders",
+   "note": "N31: +-2 surgery on the trefoil gives exceptional fibre orders 4 and 8 (M(2,3,4), M(2,3,8))."
+  },
+  {
+   "from": "D28.moser_fibre_orders",
+   "to": "D28.orbifold_euler",
+   "kind": "same-value",
+   "witness": "D28.orbifold_euler",
+   "note": "N33: fibre orders 4, 8 give orbifold Euler characteristics 1/12 and -1/24."
+  },
+  {
+   "from": "D28.lens_L21",
+   "to": "D28.moser_fibre_orders",
+   "kind": "contrast",
+   "witness": "D28.lens_L21",
+   "note": "N33: lens control L(2,1), q^2 = -1 mod p."
+  },
+  {
+   "from": "D28.shell_sum",
+   "to": "X:D28-statements",
+   "kind": "external",
+   "witness": "D28.shell_sum",
+   "note": "N41: S^2 shell sum 2n^2."
   },
   {
    "from": "DiracTimeD25.eta_eq_zero_of_anticommute",

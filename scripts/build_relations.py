@@ -157,7 +157,7 @@ import re as _re
 D, BH, BR = "DiracTimeD25.", "DiracTimeD25.BHL.", "DiracTimeD25.Bridge."
 NEW_SRC = [(D, "DiracTimeD25/ChiralEta.lean"), (D, "DiracTimeD25/AlexanderWall.lean"),
            (D, "DiracTimeD25/CircleOdometer.lean"), (BH, "DiracTimeD25/BhlBoundaryTest.lean"),
-           (BR, "CMaOBridge.lean")]
+           (BR, "CMaOBridge.lean"), ("D28.", "D28/Easy.lean")]
 _THM = _re.compile(r"^theorem\s+([^\s:({\[]+)", _re.M)
 blocks = []
 for pre, path in NEW_SRC:
@@ -220,6 +220,19 @@ e(BH+"eq15_iff_coeff", BH+"eq15_mod_q49", "proof-step", BH+"eq15_reduced_le23", 
 e(BH+"eq15_mod_q49", "X:BHL2010", "anchor", BH+"eq15_mod_q49", "BHL Eq. (1.5) 2q^2 phi0(q^2) = psi(q) + psi(-q), exact through q^48.")
 e(BH+"eq17_mod_q49", "X:BHL2010", "anchor", BH+"eq17_mod_q49", "BHL Eq. (1.7) 2 + 2q^2 M(q) = (-q)_inf + false theta, exact through q^48.")
 e(BH+"phi0_ne_bhlM", "X:BHL2010", "external", BH+"phi0_ne_bhlM", "Strict separation of the two BHL q-series at q^1; the WRT Laplace-transform link (Eqs. 2.1-2.6) is NOT formalized.")
+# D28 (new_lean_statements_v1)
+Q = "D28."
+external.update({"X:D28-statements": "Ink, D28 new_lean_statements_v1: exact claims of combined_paper_v1.tex not previously proved in Lean."})
+e(Q+"dirac_cmao_LM6", "X:D28-statements", "external", Q+"dirac_cmao_LM6", "N37: Dirac Time L = -M^-6 is CMaO L*M^6 = -1.")
+e(Q+"odometer_no_crossing", Q+"odometer_one_crossing", "contrast", Q+"odometer_one_crossing", "N22: no crossing yet Delta eta = -1; one crossing yet Delta eta = 0, so Delta eta != 2 SF.")
+e(D+"etaCircle_quarter", Q+"odometer_no_crossing", "proof-step", Q+"odometer_no_crossing", "Uses eta(1/4) = 1/2.")
+e(D+"etaCircle_add_one", Q+"etaCircle_five_quarter", "proof-step", Q+"etaCircle_five_quarter", "eta is 1-periodic: eta(5/4) = eta(1/4).")
+e(Q+"etaCircle_three_quarter", Q+"odometer_no_crossing", "proof-step", Q+"odometer_no_crossing", "Uses eta(3/4) = -1/2.")
+e(Q+"etaCircle_five_quarter", Q+"odometer_one_crossing", "proof-step", Q+"odometer_one_crossing", "Uses eta(5/4) = 1/2.")
+e(Q+"moser_fibre_orders", "X:BHL2010", "anchor", Q+"moser_fibre_orders", "N31: +-2 surgery on the trefoil gives exceptional fibre orders 4 and 8 (M(2,3,4), M(2,3,8)).")
+e(Q+"moser_fibre_orders", Q+"orbifold_euler", "same-value", Q+"orbifold_euler", "N33: fibre orders 4, 8 give orbifold Euler characteristics 1/12 and -1/24.")
+e(Q+"lens_L21", Q+"moser_fibre_orders", "contrast", Q+"lens_L21", "N33: lens control L(2,1), q^2 = -1 mod p.")
+e(Q+"shell_sum", "X:D28-statements", "external", Q+"shell_sum", "N41: S^2 shell sum 2n^2.")
 # Coverage: one proof-step edge for each new theorem still without an edge.
 _short = {b[1]: b[0] for b in blocks}
 def _cites(body, s): return _re.search(r"(?<![\w.'])" + _re.escape(s) + r"(?![\w'])", body) is not None

@@ -1,6 +1,7 @@
 import FigureEightAnchors
 import DiracTimeD25
 import CMaOBridge
+import D28
 #print axioms FigureEightAnchors.Eis.w_shape
 #print axioms FigureEightAnchors.Eis.w_cubed
 #print axioms FigureEightAnchors.Eis.w_sixth
@@ -202,3 +203,12 @@ import CMaOBridge
 #print axioms DiracTimeD25.Bridge.sixth_solves_edge
 #print axioms DiracTimeD25.Bridge.alex31_eq_seifert
 #print axioms DiracTimeD25.Bridge.alex41_eq_seifert
+#print axioms D28.dirac_cmao_LM6
+#print axioms D28.etaCircle_three_quarter
+#print axioms D28.etaCircle_five_quarter
+#print axioms D28.odometer_no_crossing
+#print axioms D28.odometer_one_crossing
+#print axioms D28.moser_fibre_orders
+#print axioms D28.orbifold_euler
+#print axioms D28.lens_L21
+#print axioms D28.shell_sum
