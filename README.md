@@ -1,3 +1,35 @@
+# cmao-combined-lean
+
+**Jeromie Beasley**
+
+Lean 4 source for the [T]-tagged theorems in *Count Me as One, with the Dirac Anchor Recovered*
+(combined paper v4, Zenodo [10.5281/zenodo.24403983](https://doi.org/10.5281/zenodo.24403983)).
+The paper cites commit `3a4902ccf187943d220900009da96dd6578aa982`. This README was added in a
+later commit; no Lean source changed after `3a4902cc`.
+
+- Toolchain: `leanprover/lean4:v4.36.0-rc2` (`lean-toolchain`)
+- Mathlib: `e8ba86fa9744dd8d90f48c1752bc735f61a4ca81`, pinned in `lakefile.toml` and `lake-manifest.json`
+- At `3a4902cc`: 280 theorems (FigureEightAnchors 80, DiracTimeD25 38 + 76, CMaOBridge 7, D28 79),
+  25 false controls, no `sorry` / `admit` / `native_decide` / custom axioms.
+
+## Check it
+
+```sh
+git checkout 3a4902ccf187943d220900009da96dd6578aa982
+lake exe cache get
+lake build
+python3 scripts/verify.py
+```
+
+`scripts/verify.py` builds the project, runs the kernel replay, scans sources, audits `#print axioms`
+for every theorem (only `propext`, `Classical.choice`, `Quot.sound` allowed), checks that each false
+control fails, and checks the relations graph. It prints `ALL CHECKS PASS` on success.
+
+The sections below are the older project notes, kept unchanged; their counts (201 theorems,
+16 false controls) predate `3a4902cc`.
+
+---
+
 # Count Me as One v1 + D25/D27 — combined Lean project (local, D29 step 1)
 
 **Jeromie Beasley**
